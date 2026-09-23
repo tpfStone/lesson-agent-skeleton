@@ -7,7 +7,7 @@ runtime/
 build/
 dist/
 
-# Local planning documents (do not publish)
+# Local planning documents
 /教案Agent框架设计与Jev提速方案.md
 /教案Agent节点规格与开发顺序.md
 /教案系统重构开发基线.md
