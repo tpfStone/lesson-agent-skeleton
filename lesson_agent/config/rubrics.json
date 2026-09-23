@@ -1,0 +1,293 @@
+[
+  {
+    "criterion_id": "SOURCE-01",
+    "version": "0.1",
+    "reviewer": "R1",
+    "theory_reference": "附件第 5.4 节；来源真实性业务约束",
+    "severity": "blocking",
+    "conclusion_standard": "核对来源定位、主张及是否冒充正式依据。",
+    "required_inputs": [
+      "sources",
+      "claims"
+    ],
+    "observable_evidence": [
+      "sources",
+      "claims"
+    ],
+    "applicability": "always",
+    "dependencies": [
+      "sources",
+      "claims",
+      "constraints",
+      "profile",
+      "prompt"
+    ],
+    "phase_actions": {
+      "prepare": "收集此标准所需资料并标记缺失。",
+      "blueprint": "将标准落实到目标、学习证据与活动关系。",
+      "generate": "展开可观察任务，不虚构资料或学情。",
+      "review": "返回可定位证据；信息不足时不得通过。",
+      "revise": "仅在授权范围内修复；目标或证据问题返回设计阶段。"
+    },
+    "examples": [
+      {
+        "name": "正例",
+        "fields": [
+          "S1/段落1，用户提供但未经核验"
+        ],
+        "expected": "satisfied",
+        "human_judgment": "语义正确性、学科适用性与教学效果须教师判断。"
+      },
+      {
+        "name": "反例",
+        "fields": [
+          "冒称不存在的正式课标编号"
+        ],
+        "expected": "unsatisfied",
+        "human_judgment": "语义正确性、学科适用性与教学效果须教师判断。"
+      },
+      {
+        "name": "信息不足",
+        "fields": [
+          "无来源"
+        ],
+        "expected": "undetermined",
+        "human_judgment": "语义正确性、学科适用性与教学效果须教师判断。"
+      }
+    ]
+  },
+  {
+    "criterion_id": "ALIGN-EVIDENCE-01",
+    "coverage_scope": "all_activities",
+    "version": "0.1",
+    "reviewer": "R2",
+    "theory_reference": "附件第 5.4 节：UbD 与建构性对齐；基础教育适用性待验证",
+    "severity": "blocking",
+    "conclusion_standard": "目标要求依据材料解释时，活动与评价必须提供相应表现机会。",
+    "required_inputs": [
+      "goals",
+      "evidence",
+      "activities"
+    ],
+    "observable_evidence": [
+      "goals",
+      "evidence",
+      "activities"
+    ],
+    "applicability": "explanation_goal",
+    "dependencies": [
+      "goals",
+      "evidence",
+      "activities",
+      "constraints",
+      "profile",
+      "prompt"
+    ],
+    "phase_actions": {
+      "prepare": "收集此标准所需资料并标记缺失。",
+      "blueprint": "将标准落实到目标、学习证据与活动关系。",
+      "generate": "展开可观察任务，不虚构资料或学情。",
+      "review": "返回可定位证据；信息不足时不得通过。",
+      "revise": "仅在授权范围内修复；目标或证据问题返回设计阶段。"
+    },
+    "examples": [
+      {
+        "name": "正例",
+        "fields": [
+          "goal=explain_with_evidence",
+          "activity=explain_with_evidence",
+          "assessment=explain_with_evidence"
+        ],
+        "expected": "satisfied",
+        "human_judgment": "语义正确性、学科适用性与教学效果须教师判断。"
+      },
+      {
+        "name": "反例",
+        "fields": [
+          "goal=explain_with_evidence",
+          "activity=copy_conclusion"
+        ],
+        "expected": "unsatisfied",
+        "human_judgment": "语义正确性、学科适用性与教学效果须教师判断。"
+      },
+      {
+        "name": "信息不足",
+        "fields": [
+          "只有活动标题"
+        ],
+        "expected": "undetermined",
+        "human_judgment": "语义正确性、学科适用性与教学效果须教师判断。"
+      }
+    ]
+  },
+  {
+    "criterion_id": "FEEDBACK-ACTION-01",
+    "coverage_scope": "all_activities",
+    "version": "0.1",
+    "reviewer": "R2",
+    "theory_reference": "附件第 5.4 节：形成性评价与反馈；待教师验证",
+    "severity": "blocking",
+    "conclusion_standard": "观察依据与反馈之后的学生行动相联系；本阶段仅检查模拟字段。",
+    "required_inputs": [
+      "activities.feedback_action"
+    ],
+    "observable_evidence": [
+      "activities.feedback_action"
+    ],
+    "applicability": "always",
+    "dependencies": [
+      "activities.feedback_action",
+      "constraints",
+      "profile",
+      "prompt"
+    ],
+    "phase_actions": {
+      "prepare": "收集此标准所需资料并标记缺失。",
+      "blueprint": "将标准落实到目标、学习证据与活动关系。",
+      "generate": "展开可观察任务，不虚构资料或学情。",
+      "review": "返回可定位证据；信息不足时不得通过。",
+      "revise": "仅在授权范围内修复；目标或证据问题返回设计阶段。"
+    },
+    "examples": [
+      {
+        "name": "正例",
+        "fields": [
+          "依据证据缺口补充依据后重写解释"
+        ],
+        "expected": "satisfied",
+        "human_judgment": "语义正确性、学科适用性与教学效果须教师判断。"
+      },
+      {
+        "name": "反例",
+        "fields": [
+          "教师点评（无学生后续行动）"
+        ],
+        "expected": "unsatisfied",
+        "human_judgment": "语义正确性、学科适用性与教学效果须教师判断。"
+      },
+      {
+        "name": "信息不足",
+        "fields": [
+          "反馈字段缺失"
+        ],
+        "expected": "undetermined",
+        "human_judgment": "语义正确性、学科适用性与教学效果须教师判断。"
+      }
+    ]
+  },
+  {
+    "criterion_id": "REQUEST-01",
+    "version": "0.1",
+    "reviewer": "R3",
+    "theory_reference": "基线 H01/H02：教师要求与授权",
+    "severity": "blocking",
+    "conclusion_standard": "核对教师明确要求，不能由模型自行扩大权限。",
+    "required_inputs": [
+      "constraints",
+      "activities"
+    ],
+    "observable_evidence": [
+      "constraints",
+      "activities"
+    ],
+    "applicability": "always",
+    "dependencies": [
+      "constraints",
+      "activities",
+      "constraints",
+      "profile",
+      "prompt"
+    ],
+    "phase_actions": {
+      "prepare": "收集此标准所需资料并标记缺失。",
+      "blueprint": "将标准落实到目标、学习证据与活动关系。",
+      "generate": "展开可观察任务，不虚构资料或学情。",
+      "review": "返回可定位证据；信息不足时不得通过。",
+      "revise": "仅在授权范围内修复；目标或证据问题返回设计阶段。"
+    },
+    "examples": [
+      {
+        "name": "正例",
+        "fields": [
+          "授权仅 A3；补丁只修改 A3"
+        ],
+        "expected": "satisfied",
+        "human_judgment": "语义正确性、学科适用性与教学效果须教师判断。"
+      },
+      {
+        "name": "反例",
+        "fields": [
+          "授权仅 A3；补丁修改 A1"
+        ],
+        "expected": "unsatisfied",
+        "human_judgment": "语义正确性、学科适用性与教学效果须教师判断。"
+      },
+      {
+        "name": "信息不足",
+        "fields": [
+          "未解析的原样保留段"
+        ],
+        "expected": "undetermined",
+        "human_judgment": "语义正确性、学科适用性与教学效果须教师判断。"
+      }
+    ]
+  },
+  {
+    "criterion_id": "SUPPORT-01",
+    "coverage_scope": "all_activities",
+    "version": "0.1",
+    "reviewer": "R4",
+    "theory_reference": "附件第 5.4 节：认知负荷、支架和 UDL；待教师验证",
+    "severity": "advisory",
+    "conclusion_standard": "支持方式与已知学情相容；未提供学情时只能给出待验证建议。",
+    "required_inputs": [
+      "learner_information",
+      "activities.support"
+    ],
+    "observable_evidence": [
+      "learner_information",
+      "activities.support"
+    ],
+    "applicability": "always",
+    "dependencies": [
+      "learner_information",
+      "activities.support",
+      "constraints",
+      "profile",
+      "prompt"
+    ],
+    "phase_actions": {
+      "prepare": "收集此标准所需资料并标记缺失。",
+      "blueprint": "将标准落实到目标、学习证据与活动关系。",
+      "generate": "展开可观察任务，不虚构资料或学情。",
+      "review": "返回可定位证据；信息不足时不得通过。",
+      "revise": "仅在授权范围内修复；目标或证据问题返回设计阶段。"
+    },
+    "examples": [
+      {
+        "name": "正例",
+        "fields": [
+          "已知缺少先备知识；安排示范再练习"
+        ],
+        "expected": "satisfied",
+        "human_judgment": "语义正确性、学科适用性与教学效果须教师判断。"
+      },
+      {
+        "name": "反例",
+        "fields": [
+          "已知新手；直接独立处理多阶段复杂任务"
+        ],
+        "expected": "unsatisfied",
+        "human_judgment": "语义正确性、学科适用性与教学效果须教师判断。"
+      },
+      {
+        "name": "信息不足",
+        "fields": [
+          "学情未提供；支架适切性未知"
+        ],
+        "expected": "undetermined",
+        "human_judgment": "语义正确性、学科适用性与教学效果须教师判断。"
+      }
+    ]
+  }
+]

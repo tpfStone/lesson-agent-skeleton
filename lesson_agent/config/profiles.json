@@ -1,0 +1,52 @@
+[
+  {
+    "version": "0.1",
+    "limitations": "所有教学语义规则待教师验证，非全学科标准。",
+    "terminology": [
+      "目标",
+      "证据",
+      "活动"
+    ],
+    "rubric_refs": [
+      "SOURCE-01@0.1",
+      "ALIGN-EVIDENCE-01@0.1",
+      "FEEDBACK-ACTION-01@0.1",
+      "REQUEST-01@0.1",
+      "SUPPORT-01@0.1"
+    ],
+    "profile_id": "generic-trial",
+    "applicability": "通用解释性任务工程样例",
+    "sections": [
+      "学习目标",
+      "学习证据",
+      "活动安排",
+      "假设与复核"
+    ]
+  },
+  {
+    "version": "0.1",
+    "limitations": "所有教学语义规则待教师验证，非全学科标准。",
+    "terminology": [
+      "观察",
+      "证据",
+      "解释"
+    ],
+    "rubric_refs": [
+      "SOURCE-01@0.1",
+      "ALIGN-EVIDENCE-01@0.1",
+      "FEEDBACK-ACTION-01@0.1",
+      "REQUEST-01@0.1",
+      "SUPPORT-01@0.1"
+    ],
+    "profile_id": "science-trial",
+    "applicability": "小学科学解释性任务试验配置",
+    "default_duration_minutes": 40,
+    "sections": [
+      "学习目标",
+      "学习证据",
+      "活动安排",
+      "材料与安全复核",
+      "假设与复核"
+    ]
+  }
+]
