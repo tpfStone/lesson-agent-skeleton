@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>教案工作室 · 受控试用</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要内容</a>
+  <section id="login" class="login-screen" aria-labelledby="login-title">
+    <div class="login-intro"><span class="eyebrow">教案工作室 / 受控试用</span><h1 id="login-title">把教学想法，<br>变成可讨论的教案。</h1><p>整理条件，生成初稿，核对每一处修改。<br>教学判断始终留给教师。</p><div class="login-footnote">本地运行 · 明确版本 · 保留复核事项</div></div>
+    <form id="login-form" class="login-card"><span class="eyebrow">开始本次工作</span><h2>进入工作室</h2><p class="muted">输入管理员提供的试用访问令牌。</p><label for="access-token">访问令牌</label><input id="access-token" type="password" autocomplete="off" required aria-describedby="token-help login-error"><p id="token-help" class="help">令牌仅保存在本标签页的会话中，退出时清除。</p><p id="login-error" class="error" role="alert"></p><button type="submit" class="primary full">进入工作室 <span aria-hidden="true">→</span></button></form>
+  </section>
+  <div id="workspace" class="workspace" hidden>
+    <aside class="sidebar" aria-label="工作区导航">
+      <a class="brand" href="#new"><span class="brand-mark" aria-hidden="true">册</span><span>教案工作室<small>受控试用</small></span></a>
+      <button id="new-task" type="button" class="primary full">＋ 新建教案</button>
+      <div class="history-heading"><h2>我的任务</h2><button id="refresh-tasks" class="plain" type="button" aria-label="刷新任务列表">刷新</button></div>
+      <nav id="task-list" class="task-list" aria-label="任务历史"></nav>
+      <div class="sidebar-bottom"><p>专业适切性待教师核对。<br>未知信息会保留为待复核项。</p><button id="logout" class="plain" type="button">退出工作室</button></div>
+    </aside>
+    <main id="main" class="main" tabindex="-1">
+      <header class="page-header"><div><span class="eyebrow">备课 / 生成与优化</span><h1 id="page-title">开始一份新教案</h1></div><span class="trial-badge">教师受控试用</span></header>
+      <div id="notices" class="notices"></div>
+      <p id="global-error" class="error banner" role="alert" hidden></p>
+      <p id="live-message" class="sr-only" role="status" aria-live="polite"></p>
+      <section id="composer" aria-labelledby="composer-title">
+        <div class="mode-tabs" role="group" aria-label="教案入口"><button id="mode-new" type="button" class="mode-button selected" aria-pressed="true">普通新建</button><button id="mode-upload" type="button" class="mode-button" aria-pressed="false">上传 DOCX 优化</button><span id="history-mode" class="mode-note" hidden>从已指定版本优化</span></div>
+        <form id="task-form" novalidate>
+          <div class="composer-grid"><div class="composer-primary">
+            <section class="panel"><div class="section-label">01 / 教学条件</div><h2 id="composer-title">这节课要教什么？</h2><p class="muted">先写下已确定的条件。可选信息缺失时，系统会说明采用的假设。</p>
+              <div class="field-row"><div class="field"><label for="subject">科目 <span class="required">必填</span></label><input id="subject" name="subject" maxlength="100" required placeholder="如：科学" aria-describedby="subject-error"><p id="subject-error" class="field-error"></p></div><div class="field"><label for="grade">年级 <span class="required">必填</span></label><input id="grade" name="grade" maxlength="100" required placeholder="如：五年级" aria-describedby="grade-error"><p id="grade-error" class="field-error"></p></div></div>
+              <div class="field"><label for="topic">课题 <span class="required">必填</span></label><input id="topic" name="topic" maxlength="200" required placeholder="写下本次教学的具体主题" aria-describedby="topic-error"><p id="topic-error" class="field-error"></p></div>
+              <div class="field"><label for="session-minutes">各课时分钟数 <span class="required">必填</span></label><input id="session-minutes" name="session_minutes" value="45" inputmode="text" required aria-describedby="session-help session-minutes-error"><p id="session-help" class="help">默认 45 分钟，可修改。多课时用逗号分隔，如 40,40；最多 12 课时，每课时 10–180 分钟。</p><p id="session-minutes-error" class="field-error"></p></div>
+              <details class="details-box"><summary>补充学情、资源与教学要求</summary><div class="field"><label for="learner-information">已知学情</label><textarea id="learner-information" rows="3" maxlength="8000" placeholder="班级总体情况、已有知识或学习困难；无需填写学生姓名"></textarea></div><div class="field"><label for="resources">可用资源</label><textarea id="resources" rows="2" placeholder="每行一项；留空表示尚未确认"></textarea></div><div class="field"><label for="requirements">本次明确要求</label><textarea id="requirements" rows="3" placeholder="每行一项，如保留学生独立思考时间"></textarea></div></details>
+            </section>
+            <section id="upload-panel" class="panel" hidden><div class="section-label">02 / 原稿</div><h2>上传需要优化的教案</h2><p id="upload-boundary" class="help">支持 DOCX 普通段落与可解析表格。图片文字、公式、文本框、批注及修订可能无法提取；解析后会显示具体损失。</p><label class="file-label" for="docx-file">选择 DOCX 文件</label><input id="docx-file" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="upload-boundary upload-error"><p id="upload-error" class="field-error" role="alert"></p><div id="upload-status" role="status"></div></section>
+            <section id="optimization-panel" class="panel" hidden><div class="section-label">02 / 修改边界</div><h2>这次希望怎样调整？</h2><div id="base-summary" class="base-summary"></div><div class="field"><label for="intent">优化重点 <span class="required">必填</span></label><textarea id="intent" rows="3" maxlength="8000" placeholder="如：把第二环节的提问改得更具体" aria-describedby="intent-error"></textarea><p id="intent-error" class="field-error"></p></div><div class="check-line"><input id="restructure" type="checkbox"><label for="restructure">本次需要整体设计调整</label></div><div class="check-line"><input id="design-authorized" type="checkbox"><label for="design-authorized">允许重做整体教学设计，范围包括全部正文活动、目标与学习证据（保留要求仍有效）</label></div><p class="help">未授权整体设计时，请在下方逐项选择修改范围。原样保留比较准确原文；结构保留维护内容结构；语义保留需后续语义复核。保护与新要求冲突时将等待补充。</p><p id="scope-error" class="field-error" role="alert"></p><div id="scope-list" class="scope-list"></div></section>
+          </div><aside class="composer-side"><section class="panel quiet-panel"><div class="section-label">本次工作</div><h2>从条件到可复核稿</h2><ol class="flow-list"><li><span>1</span><div><strong>整理与设计</strong><p>明确目标、证据和活动安排。</p></div></li><li><span>2</span><div><strong>生成与检查</strong><p>核对内容、要求、教学与实施。</p></div></li><li><span>3</span><div><strong>教师核对</strong><p>查看差异和待复核事项，确认适用。</p></div></li></ol><div class="field"><label for="provider">生成后端</label><select id="provider"></select></div><div class="field"><label for="profile">教学配置</label><select id="profile"></select></div><p id="provider-notice" class="help"></p><details class="details-box"><summary>本任务费用上限</summary><p class="help">默认 0，不允许付费请求。真实调用还需服务端已授权的供应商、资料范围与项目预算。</p><div class="field-row"><div class="field"><label for="budget-currency">币种</label><select id="budget-currency"><option value="CNY">CNY</option><option value="USD">USD</option></select></div><div class="field"><label for="budget-amount">金额</label><input id="budget-amount" type="number" min="0" step="0.01" value="0"></div></div></details><button id="submit-task" class="primary full" type="submit">生成教案 <span aria-hidden="true">→</span></button><p class="help after-button">任务提交后可关闭页面，稍后从任务历史继续查看。</p></section></aside></div>
+        </form>
+      </section>
+      <section id="task-view" hidden aria-label="任务详情"><div id="task-overview"></div><div id="waiting-panel"></div><div class="result-grid"><div><section id="preview-panel" class="panel"></section><section id="changes-panel" class="panel"></section></div><aside><section id="versions-panel" class="panel"></section><section id="review-panel" class="panel"></section><section id="exports-panel" class="panel"></section><section id="usage-panel" class="panel"></section></aside></div></section>
+      <footer class="main-footer">输出用于备课讨论。模型检查、教师确认和文件生成分别记录。</footer>
+    </main>
+  </div>
+</body>
+</html>

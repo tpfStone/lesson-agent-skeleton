@@ -1,13 +1,47 @@
+# Python dependencies, caches, and build outputs
 __pycache__/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .venv/
+venv/
 *.egg-info/
 .coverage
-runtime/
+.coverage.*
+htmlcov/
 build/
 dist/
 
-# Local planning documents
-/教案Agent框架设计与Jev提速方案.md
-/教案Agent节点规格与开发顺序.md
-/教案系统重构开发基线.md
+# Local run data, reports, exports, and temporary files
+runtime/
+.repair/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.tmp
+*.bak
+
+# Credentials and local service configuration; keep the empty template
+.env
+.env.*
+!.env.example
+.vercel/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Frontend dependencies and OS metadata
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Supplementary local plan; the three requested original plans are tracked
+/教案系统_Codex开发总规格.md

@@ -322,11 +322,12 @@ class ContentProposal(Model):
 
 
 class Usage(Model):
-    model_calls: int = 0
-    input_tokens: int | None = None
-    output_tokens: int | None = None
-    actual_cost: float | None = None
-    reserved_cost: float = 0
+    model_config = ConfigDict(extra="forbid", frozen=True, revalidate_instances="always", allow_inf_nan=False)
+    model_calls: int = Field(0, ge=0)
+    input_tokens: int | None = Field(None, ge=0)
+    output_tokens: int | None = Field(None, ge=0)
+    actual_cost: float | None = Field(None, ge=0)
+    reserved_cost: float = Field(0, ge=0)
     billing_status: Literal["not_applicable", "known", "unknown"] = "not_applicable"
 
 

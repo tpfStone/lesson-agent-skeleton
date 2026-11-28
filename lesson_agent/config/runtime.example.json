@@ -1,0 +1,28 @@
+{
+  "schema_version": "2",
+  "project_budgets": {},
+  "providers": {},
+  "price_template": {
+    "currency": "",
+    "version": "",
+    "input_per_million": null,
+    "output_per_million": null,
+    "cached_input_per_million": null,
+    "request_fee": "0",
+    "input_overhead_tokens": 1024,
+    "jev_output_token_bound": 4096
+  },
+  "defaults": {
+    "concurrency": 2,
+    "request_timeout": 120,
+    "active_timeout": 600,
+    "retries": 1,
+    "revision_rounds": 2,
+    "blueprint_rounds": 1,
+    "max_calls": 24,
+    "max_output_tokens": 8000,
+    "single_call_experiment": false,
+    "jev_mode": "off",
+    "retention": "until_user_deletes"
+  }
+}

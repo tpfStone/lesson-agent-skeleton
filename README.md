@@ -1,8 +1,46 @@
-# 教案 Agent：第一阶段可运行骨架
+# 教案工作室：本地教师受控试用
+
+当前新增 v2 Web 系统，保留下方 v1 CLI 和历史 SQLite 数据。支持普通新建、局部优化、复杂多课时三路径；指定历史版本、DOCX、四维评审接口、有界修订、后台执行及访问隔离。**默认是离线模拟，工程测试不代表教学质量已验证。真实 DeepSeek/Jev 与教师评阅尚未执行。**
+
+2026-09-25 工程验收：220项测试、24/24工程场景、13项实际浏览器检查通过，安装包已隔离安装验证；非作者审查发现已修复并复验。真实模型、教师反馈、Word逐页版式和部署条件仍待补齐，详见台账。
+
+```powershell
+python -m pip install -e ".[dev]"
+python -m lesson_agent.server --db runtime/lesson-agent.sqlite3 user teacher-local
+python -m lesson_agent.server --db runtime/lesson-agent.sqlite3 serve
+```
+
+第二条命令生成本地访问令牌。打开 `http://127.0.0.1:8000`，在登录页输入令牌；默认仅绑定本机。创建第二个身份用于隔离试用时，将 `teacher-local` 换成不同名字。令牌不是供应商 API 密钥，不要把 DeepSeek 密钥填入网页。
+
+- [实施台账与外部缺口](docs/implementation-status.md)
+- [教师使用指南](docs/teacher-guide.md)、[维护、预算与恢复](docs/operations.md)
+- [验收证据](docs/acceptance-v2.md)、[模型接口](docs/provider-contracts.md)、[DOCX 支持边界](docs/docx-support.md)
+- [Jev 对照](docs/jev-experiment.md)、[独立模型审查](docs/review-models.md)、[独立核心审查](docs/review-core.md)、[独立 DOCX/UI 审查](docs/review-io-ui.md)
+- [工程场景](docs/engineering-cases.md)、[独立评测审查](docs/review-evaluation.md)、[独立采集审查](docs/review-live-experiments.md)
+
+```powershell
+python -m pytest -q --junitxml=runtime/test-results-v2.xml
+python -m lesson_agent.product_evaluation --output runtime/acceptance-v2
+python -m lesson_agent.decision_experiments --output runtime/acceptance-v2/jev-replay.json
+python -m lesson_agent.live_experiments --output runtime/acceptance-v2/live-dry-run.json
+python -m examples.extensions_v2
+```
+
+真实模式必须显式加载 `.env`、配置版本价格、供应商/资料授权以及任务与项目预算。密钥存在不会自动启用收费。Jev 主流程保持 off；实验用独立采集与回放工具。未获预算时上述离线命令不会发送供应商请求。
+
+---
+
+## 以下为保留的 v1 骨架说明（历史接口，非当前 Web 能力清单）
 
 依据三份附件，范围以《教案Agent节点规格与开发顺序》第 13 节为准。**当前是离线模拟工程验证，教学规则为待教师验证初稿。** 无需模型密钥、联网服务或数据库服务器。
 
-根目录的三份原始方案仅保存在本地，已加入 `.gitignore`，不随仓库提交；运行与测试不依赖这些文件。
+根目录的三份原始方案已随源码提交，作为项目设计依据： [产品需求基线](教案系统重构开发基线.md)、[Agent 框架与 Jev 提速方案](教案Agent框架设计与Jev提速方案.md)、[节点规格与开发顺序](教案Agent节点规格与开发顺序.md)。运行与测试不依赖这些文档；密钥、数据库和运行产物仍保留在本地。
+
+## 提前准备 API 配置
+
+DeepSeek 与 Jev（通过 **Vercel AI Gateway**）的填写方法见 [环境配置文档](docs/environment.md)。真实密钥填写项目根目录 `.env`；可提交的空值模板为 [.env.example](.env.example)，本地 `.env` 已加入 Git 忽略规则。
+
+当前仅准备配置文件，CLI **尚未加载 `.env` 或接入真实 API**；填写密钥不会启用联网调用。后续接入需要实现显式加载、模型适配和预算控制。
 
 ## 启动
 
